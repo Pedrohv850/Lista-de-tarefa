@@ -17,7 +17,7 @@ Aplicação web para organizar tarefas e subtarefas, com login de usuários e da
 
 Deixei uma versão do site aberta apenas com HTML, CSS e JavaScript, caso queira acessar mais facilmente.
 
-Acesse: https://Pedorhv850.github.io/lista-de-tarefa/
+Acesse:  https://pedrohv850.github.io/Lista-de-tarefa/
 
 Nessa versão não há login, cadastro nem banco de dados: as tarefas ficam salvas apenas no seu navegador. Para testar o projeto completo, com PHP e MySQL, siga o passo a passo em Como rodar o projeto.
 
