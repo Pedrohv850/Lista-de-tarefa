@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        main .dialog { display: block; position: static; margin: 40px auto; }
+        .dialog a { color: #fff; font-weight: bold; }
+        .aviso { margin-top: 12px; font-size: 0.85rem; }
+        .rodape { margin-top: 16px; font-size: 0.85rem; color: #ccc; text-align: center; }
+    </style>
+    <title>Entrar - Lista de Tarefas</title>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <h1 class="logo">Lista de Tarefas</h1>
+        </div>
+        <nav class="header-nav">
+            <a href="index.php" class="nav-link">← Voltar às tarefas</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="dialog">
+            <form id="formLogin">
+                <h3>Entrar</h3>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" autocomplete="email" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" autocomplete="current-password" required>
+
+                <p class="aviso" id="aviso" role="alert"></p>
+
+                <div class="dialog-botoes">
+                    <button type="submit" class="btn btn-destaque">Entrar</button>
+                </div>
+            </form>
+            <p class="rodape">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+        </div>
+    </main>
+
+    <script>
+        function avisar(texto, classe = "prazo-atrasado") {
+            const aviso = document.getElementById("aviso");
+            aviso.className = "aviso " + classe;
+            aviso.textContent = texto;
+        }
+
+        const valor = id => document.getElementById(id).value;
+
+        async function enviar(acao, dados) {
+            try {
+                const r = await fetch("api.php?acao=" + acao, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dados)
+                });
+                const resposta = await r.json();
+                if (!r.ok) avisar(resposta.erro);
+                return r.ok;
+            } catch {
+                avisar("Não foi possível falar com o servidor PHP.");
+                return false;
+            }
+        }
+
+        document.getElementById("formLogin").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (await enviar("login", { email: valor("email"), senha: valor("senha") })) {
+                location.href = "index.php";
+            }
+        });
+    </script>
+</body>
+</html>

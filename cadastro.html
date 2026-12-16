@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        main .dialog { display: block; position: static; margin: 40px auto; }
+        .dialog a { color: #fff; font-weight: bold; }
+        .aviso { margin-top: 12px; font-size: 0.85rem; }
+        .rodape { margin-top: 16px; font-size: 0.85rem; color: #ccc; text-align: center; }
+    </style>
+    <title>Cadastro - Lista de Tarefas</title>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <h1 class="logo">Lista de Tarefas</h1>
+        </div>
+        <nav class="header-nav">
+            <a href="index.php" class="nav-link">← Voltar às tarefas</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="dialog">
+            <form id="formCadastro">
+                <h3>Criar conta</h3>
+
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" autocomplete="name" maxlength="100" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" autocomplete="email" maxlength="150" required>
+
+                <label for="senha">Senha (mínimo 6 caracteres)</label>
+                <input type="password" id="senha" autocomplete="new-password" minlength="6" required>
+
+                <label for="confirmar">Confirmar senha</label>
+                <input type="password" id="confirmar" autocomplete="new-password" required>
+
+                <p class="aviso" id="aviso" role="alert"></p>
+
+                <div class="dialog-botoes">
+                    <button type="submit" class="btn btn-destaque">Cadastrar</button>
+                </div>
+            </form>
+            <p class="rodape">Já tem conta? <a href="login.html">Entre</a></p>
+        </div>
+    </main>
+
+    <script>
+        function avisar(texto, classe = "prazo-atrasado") {
+            const aviso = document.getElementById("aviso");
+            aviso.className = "aviso " + classe;
+            aviso.textContent = texto;
+        }
+
+        const valor = id => document.getElementById(id).value;
+
+        async function enviar(acao, dados) {
+            try {
+                const r = await fetch("api.php?acao=" + acao, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dados)
+                });
+                const resposta = await r.json();
+                if (!r.ok) avisar(resposta.erro);
+                return r.ok;
+            } catch {
+                avisar("Não foi possível falar com o servidor PHP.");
+                return false;
+            }
+        }
+
+        document.getElementById("formCadastro").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (valor("senha") !== valor("confirmar")) return avisar("As senhas não são iguais.");
+            const dados = { nome: valor("nome"), email: valor("email"), senha: valor("senha") };
+            if (await enviar("cadastro", dados)) {
+                avisar("Conta criada! Indo para o login...", "prazo-ok");
+                setTimeout(() => location.href = "login.html", 1200);
+            }
+        });
+    </script>
+</body>
+</html>

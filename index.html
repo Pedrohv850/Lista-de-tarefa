@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+    <header class="header">
+        <!-- Linha de cima -->
+        <div class="header-top">
+            <h1 class="logo">Lista de Tarefas</h1>
+
+            <input type="text" class="busca" id="inputBusca" placeholder="Busque suas tarefas...">
+
+            <div class="conta">
+                <div class="avatar">👤</div>
+                <p class="conta-texto">
+                    <a href="#">Entre</a> ou<br>
+                    <a href="#">Cadastre-se</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Linha de baixo -->
+        <nav class="header-nav">
+            <div class="dropdown">
+                <button class="btn btn-outline" id="btnCategorias">Categorias ▾</button>
+                <ul class="dropdown-menu" id="menuCategorias" hidden>
+                    <li><button type="button" data-ordem="nome">Nome (A–Z)</button></li>
+                    <li><button type="button" data-ordem="data">Data (prazo mais próximo)</button></li>
+                    <li><button type="button" data-ordem="vencidas">Tarefas vencidas</button></li>
+                    <li><button type="button" data-ordem="recentes">Tarefas recentes</button></li>
+                    <li class="dropdown-divisor"></li>
+                    <li><button type="button" data-filtro="pendentes">Pendentes</button></li>
+                    <li><button type="button" data-filtro="concluidas">Concluídas</button></li>
+                </ul>
+            </div>
+            <button class="btn btn-destaque" id="btnNovaTarefa">+ Nova Tarefa</button>
+            <a href="#" class="nav-link ativo" id="linkTodas">Todas</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Suas Tarefas</h2>
+
+        <!-- O JS desenha os cards aqui dentro -->
+        <section id="listaTarefas" class="lista-cards"></section>
+    </main>
+
+    <!-- Janela para criar uma nova tarefa -->
+    <dialog id="dialogNova" class="dialog">
+        <form id="formNova">
+            <h3>Nova Tarefa</h3>
+
+            <label for="inputTitulo">Nome</label>
+            <input type="text" id="inputTitulo" placeholder="Ex.: Treino" required>
+
+            <div class="dialog-botoes">
+                <button type="button" class="btn btn-outline" id="btnCancelar">Cancelar</button>
+                <button type="submit" class="btn btn-destaque">Criar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
